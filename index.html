@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paid Tarot Reader Bootcamp — Founding Cohort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17151B;
+    --ink-2:#0F0D12;
+    --panel:#1E1B23;
+    --parchment:#F3EEE4;
+    --parchment-dim:#E7DFCC;
+    --oxblood:#7A2434;
+    --oxblood-bright:#9C2E42;
+    --slate:#8B8794;
+    --ink-text:#211E26;
+    --line:rgba(243,238,228,0.12);
+    --display:'Newsreader', serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+    --max:1120px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--ink); color:var(--parchment);
+    font-family:var(--body); -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; }
+  ::selection{ background:var(--oxblood); color:var(--parchment); }
+  :focus-visible{ outline:2px solid var(--oxblood-bright); outline-offset:3px; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
+  img,svg{ display:block; }
+
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(23,21,27,0.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--max); margin:0 auto; padding:20px 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:26px; height:34px; border:1.5px solid var(--parchment);
+    border-radius:3px; position:relative; flex-shrink:0;
+  }
+  .brand-mark::before, .brand-mark::after{
+    content:""; position:absolute; width:4px; height:4px; border:1px solid var(--parchment);
+    border-radius:50%;
+  }
+  .brand-mark::before{ top:4px; left:4px; }
+  .brand-mark::after{ bottom:4px; right:4px; }
+  .brand-name{ font-family:var(--display); font-size:17px; letter-spacing:0.01em; }
+  .brand-name em{ font-style:italic; color:var(--oxblood-bright); }
+  .nav-cta{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.03em;
+    background:var(--parchment); color:var(--ink); padding:11px 20px; border-radius:3px;
+    text-decoration:none; font-weight:500; transition:background .2s ease;
+  }
+  .nav-cta:hover{ background:var(--parchment-dim); }
+
+  .hero{ padding:96px 0 84px; position:relative; overflow:hidden; }
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse 760px 460px at 88% -8%, rgba(122,36,52,0.22), transparent 62%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.25fr 0.85fr; gap:64px; align-items:center;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--slate); margin-bottom:28px;
+  }
+  .eyebrow::before{ content:""; width:24px; height:1px; background:var(--oxblood-bright); }
+  .hero h1{
+    font-family:var(--display); font-weight:500; font-size:clamp(38px,5vw,58px);
+    line-height:1.1; letter-spacing:-0.01em; margin:0 0 26px 0; color:var(--parchment);
+  }
+  .hero h1 em{ font-style:italic; color:var(--oxblood-bright); font-weight:500; }
+  .hero-sub{
+    font-size:18px; line-height:1.65; color:#C9C4D1; max-width:520px; margin:0 0 38px 0;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px; }
+  .btn{
+    font-family:var(--body); font-size:15px; font-weight:600; padding:16px 26px;
+    border-radius:3px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn-primary{ background:var(--oxblood); color:var(--parchment); }
+  .btn-primary:hover{ background:var(--oxblood-bright); transform:translateY(-1px); }
+  .btn-ghost{ border:1px solid rgba(243,238,228,0.28); color:var(--parchment); }
+  .btn-ghost:hover{ border-color:var(--parchment); transform:translateY(-1px); }
+  .hero-meta{
+    display:flex; gap:28px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:12.5px; color:var(--slate);
+  }
+  .hero-meta b{ color:var(--parchment); font-weight:500; }
+
+  .card-stack{ position:relative; height:420px; }
+  .tcard{
+    position:absolute; width:230px; height:330px; border-radius:8px;
+    background:var(--panel); border:1px solid var(--line);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    padding:20px;
+  }
+  .tcard .idx{ font-family:var(--mono); font-size:11px; color:var(--slate); letter-spacing:0.06em; }
+  .tcard .glyph{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:56px; height:56px; border:1px solid var(--oxblood-bright); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tcard .glyph::before{ content:""; width:18px; height:18px; border:1px solid var(--parchment); transform:rotate(45deg); }
+  .tcard.c1{ top:10px; left:10px; transform:rotate(-7deg); z-index:1; }
+  .tcard.c2{ top:40px; left:100px; transform:rotate(4deg); z-index:2; background:var(--ink-2); }
+  .tcard.c3{ top:90px; left:55px; transform:rotate(-2deg); z-index:3; background:var(--parchment); color:var(--ink); }
+  .tcard.c3 .idx{ color:#6b6570; }
+  .tcard.c3 .glyph{ border-color:var(--oxblood); }
+  .tcard.c3 .glyph::before{ border-color:var(--ink); }
+
+  section{ padding:84px 0; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head .eyebrow{ margin-bottom:20px; }
+  .section-head h2{
+    font-family:var(--display); font-weight:500; font-size:clamp(28px,3.6vw,40px);
+    line-height:1.18; margin:0; color:var(--parchment);
+  }
+  .section-head p{ font-size:17px; line-height:1.65; color:#C9C4D1; margin:16px 0 0 0; }
+
+  .gap-section{ background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .gap-quote{
+    font-family:var(--display); font-style:italic; font-weight:400;
+    font-size:clamp(22px,2.8vw,30px); line-height:1.5; color:var(--parchment);
+    max-width:760px; margin:0 0 28px 0;
+  }
+  .gap-quote em{ font-style:italic; color:var(--oxblood-bright); }
+  .gap-body{ font-size:17px; line-height:1.75; color:#C9C4D1; max-width:640px; }
+
+  .curriculum-list{ display:flex; flex-direction:column; }
+  .mod{
+    display:grid; grid-template-columns:90px 1fr; gap:28px;
+    padding:28px 0; border-top:1px solid var(--line);
+    opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;
+  }
+  .mod.in{ opacity:1; transform:translateY(0); }
+  .mod:last-child{ border-bottom:1px solid var(--line); }
+  .mod .num{ font-family:var(--mono); font-size:13px; color:var(--oxblood-bright); padding-top:4px; }
+  .mod h3{
+    font-family:var(--display); font-weight:500; font-size:22px; margin:0 0 8px 0; color:var(--parchment);
+  }
+  .mod p{ font-size:15.5px; line-height:1.6; color:#B8B3C0; margin:0; max-width:560px; }
+
+  .objection{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    padding:48px 52px; position:relative; overflow:hidden;
+  }
+  .objection::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(ellipse 400px 260px at 100% 0%, rgba(122,36,52,0.18), transparent 60%);
+  }
+  .objection .q{
+    font-family:var(--display); font-style:italic; font-size:24px; color:var(--oxblood-bright);
+    margin:0 0 18px 0; position:relative;
+  }
+  .objection .a{ font-size:17px; line-height:1.75; color:var(--parchment); max-width:640px; position:relative; }
+
+  .founding{ background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .founding-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+  .founding h2{
+    font-family:var(--display); font-weight:500; font-size:clamp(26px,3.4vw,34px);
+    line-height:1.2; margin:0 0 20px 0;
+  }
+  .founding p{ font-size:16.5px; line-height:1.75; color:#C9C4D1; margin:0 0 16px 0; }
+  .founding-stats{ display:flex; flex-direction:column; gap:22px; }
+  .fstat{ border-left:2px solid var(--oxblood-bright); padding-left:18px; }
+  .fstat .n{ font-family:var(--display); font-size:28px; color:var(--parchment); }
+  .fstat .l{ font-family:var(--mono); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:var(--slate); margin-top:4px; }
+
+  .pricing-card{
+    background:var(--parchment); color:var(--ink-text); border-radius:8px;
+    padding:52px; max-width:620px;
+  }
+  .pricing-card .tier{ font-family:var(--mono); font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--oxblood); margin-bottom:14px; }
+  .pricing-card .price{ font-family:var(--display); font-size:52px; margin:0 0 6px 0; }
+  .pricing-card .price span{ font-size:18px; color:#6b6570; font-family:var(--body); }
+  .pricing-card .note{ font-size:14.5px; color:#6b6570; margin-bottom:30px; }
+  .pricing-list{ list-style:none; padding:0; margin:0 0 32px 0; }
+  .pricing-list li{ padding:10px 0; border-top:1px solid rgba(33,30,38,0.12); font-size:15.5px; }
+  .pricing-list li:first-child{ border-top:none; }
+  .guarantee{
+    font-size:14px; color:#6b6570; border-top:1px solid rgba(33,30,38,0.12); padding-top:20px;
+  }
+  .pricing-card .btn-primary{ width:100%; justify-content:center; margin-bottom:14px; }
+
+  .faq-item{ border-top:1px solid var(--line); padding:26px 0; }
+  .faq-item:last-child{ border-bottom:1px solid var(--line); }
+  .faq-item h4{ font-family:var(--display); font-weight:500; font-size:19px; margin:0 0 10px 0; color:var(--parchment); }
+  .faq-item p{ font-size:15.5px; line-height:1.7; color:#B8B3C0; margin:0; max-width:640px; }
+
+  .final-cta{ text-align:center; padding:100px 0; }
+  .final-cta h2{
+    font-family:var(--display); font-weight:500; font-style:italic; font-size:clamp(28px,4vw,42px);
+    max-width:640px; margin:0 auto 32px auto; line-height:1.25;
+  }
+
+  footer{ border-top:1px solid var(--line); padding:44px 0; }
+  .foot-row{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:var(--mono); font-size:12px; color:var(--slate); letter-spacing:0.03em; }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .card-stack{ height:280px; margin-top:20px; }
+    .tcard{ width:180px; height:260px; }
+    .founding-grid{ grid-template-columns:1fr; }
+    .mod{ grid-template-columns:56px 1fr; gap:16px; }
+    .objection{ padding:32px 26px; }
+    .pricing-card{ padding:34px 26px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ transition-duration:.01ms !important; animation-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-name">Paid Tarot Reader <em>Bootcamp</em></div>
+    </div>
+    <a class="nav-cta" href="#pricing">Apply to Founding Cohort</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">6-Week Cohort · Founding Group</div>
+      <h1>You already read cards for free. It's time you learned how to <em>charge for it.</em></h1>
+      <p class="hero-sub">A 6-week bootcamp for hobbyist readers who want real, client-ready skills — not vague spiritual advice, not unrealistic income promises. Just a clear system to price, book, and deliver your first paid reading with confidence.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#pricing">Apply to Founding Cohort</a>
+        <a class="btn btn-ghost" href="#curriculum">See the curriculum</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>6</b> weeks, live</span>
+        <span><b>Small</b> founding cohort</span>
+        <span><b>0</b> fake income promises</span>
+      </div>
+    </div>
+    <div class="card-stack" aria-hidden="true">
+      <div class="tcard c1"><div class="idx">01 / PRICE</div><div class="glyph"></div></div>
+      <div class="tcard c2"><div class="idx">02 / BOOK</div><div class="glyph"></div></div>
+      <div class="tcard c3"><div class="idx">03 / DELIVER</div><div class="glyph"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="gap-section">
+  <div class="wrap">
+    <p class="gap-quote">Being good at reading cards and being able to <em>charge</em> for it are two completely different skills.</p>
+    <p class="gap-body">You can know every reversed meaning in the deck and still freeze up the moment someone asks, "So... how much do you charge?" That's not a tarot problem. That's a business problem — and it's the one this bootcamp actually solves.</p>
+  </div>
+</section>
+
+<section id="curriculum">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Curriculum</div>
+      <h2>Six weeks. One system. No filler modules.</h2>
+      <p>Every week builds toward one outcome: your first paid reading, delivered with confidence.</p>
+    </div>
+    <div class="curriculum-list">
+      <div class="mod" data-mod><div class="num">Week 01</div><div><h3>Read With Intent</h3><p>Move from memorized meanings to reading with a live client in the room — the shift that separates a hobbyist from a reader people pay.</p></div></div>
+      <div class="mod" data-mod><div class="num">Week 02</div><div><h3>The Reading Structure</h3><p>A repeatable spread and delivery format you can use in every session, so you're never improvising the whole thing from scratch.</p></div></div>
+      <div class="mod" data-mod><div class="num">Week 03</div><div><h3>Pricing Without Flinching</h3><p>How to land on a number, say it out loud, and hold it — including the first time someone pushes back.</p></div></div>
+      <div class="mod" data-mod><div class="num">Week 04</div><div><h3>Your First Booking Page</h3><p>Turn "I read cards" into a bookable offer that a stranger can find, understand, and pay for in under two minutes.</p></div></div>
+      <div class="mod" data-mod><div class="num">Week 05</div><div><h3>The First Paid Session</h3><p>Exactly what to say before, during, and after a paid reading — no script-reading, no forced mysticism.</p></div></div>
+      <div class="mod" data-mod><div class="num">Week 06</div><div><h3>Beyond the First Client</h3><p>Turning one paying client into repeat bookings, referrals, and your first rate increase.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="objection">
+      <p class="q">"How much will I make?"</p>
+      <p class="a">We won't tell you how much you'll make — nobody honestly can, and any program that promises a number is lying to you. What we will tell you: exactly how to price your first reading, how to talk about it without sounding awkward, and how to turn one paying client into five.</p>
+    </div>
+  </div>
+</section>
+
+<section class="founding">
+  <div class="wrap founding-grid">
+    <div>
+      <div class="eyebrow">Radical Transparency</div>
+      <h2>This is a founding cohort. Here's exactly what that means.</h2>
+      <p>No inflated student count. No manufactured testimonials. This program hasn't run yet — you'd be one of the first people through it, working directly with the people building it.</p>
+      <p>In exchange: a small group size, direct feedback on your actual pricing and booking page, and founding-cohort pricing that won't be offered again once this becomes a standard program.</p>
+    </div>
+    <div class="founding-stats">
+      <div class="fstat"><div class="n">[ X ]</div><div class="l">Founding cohort spots</div></div>
+      <div class="fstat"><div class="n">[ Date ]</div><div class="l">Cohort start date</div></div>
+      <div class="fstat"><div class="n">Live</div><div class="l">Weekly sessions, recorded</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>One price. No hidden tiers.</h2>
+    </div>
+    <div class="pricing-card">
+      <div class="tier">Founding Cohort</div>
+      <div class="price">$[ Price ] <span>/ one-time</span></div>
+      <div class="note">Price increases once this becomes a standard, non-founding program.</div>
+      <ul class="pricing-list">
+        <li>6 live weekly sessions (recorded if you miss one)</li>
+        <li>The full pricing &amp; booking system, templates included</li>
+        <li>Direct feedback on your booking page before you publish it</li>
+        <li>Private cohort group for the full 6 weeks</li>
+      </ul>
+      <a class="btn btn-primary" href="#">Apply to Founding Cohort</a>
+      <div class="guarantee">[ Guarantee terms — e.g. a specific refund window ] so joining is a low-risk decision, not a leap of faith.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you apply</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h4>Do I need to already be good at Tarot?</h4>
+        <p>You need to be comfortable with the basics — you don't need to be an expert. This bootcamp teaches the business and delivery skills, not card meanings from scratch.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is this live or self-paced?</h4>
+        <p>Live and cohort-based over 6 weeks. Sessions are recorded, but the group is kept small on purpose so live participation gets real, direct feedback.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if I can't make a live session?</h4>
+        <p>Every session is recorded and shared with the cohort within 24 hours. You won't fall behind by missing one.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if it's not for me after week one?</h4>
+        <p>[ Guarantee / refund policy detail ] — we'd rather you find out early than sit through six weeks of something that isn't working for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Free readings build your skill. This bootcamp builds your business.</h2>
+    <a class="btn btn-primary" href="#pricing">Apply to Founding Cohort</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>Paid Tarot Reader Bootcamp</span>
+    <span>Founding Cohort · [ Season / Year ]</span>
+  </div>
+</footer>
+
+<script>
+  const mods = document.querySelectorAll('[data-mod]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  mods.forEach(m => io.observe(m));
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    mods.forEach(m => m.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
